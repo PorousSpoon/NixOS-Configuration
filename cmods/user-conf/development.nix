@@ -21,6 +21,19 @@
 
       # Nix
       nixd
+      nixfmt
+
+      # TOML
+      taplo
+
+      # YAML
+      yaml-language-server
+
+      # JSON
+      vscode-json-languageserver
+      
+      # Bash
+      bash-language-server
     ];
     programs.direnv = {
       enable = true;

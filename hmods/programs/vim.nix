@@ -17,7 +17,7 @@
           source ~/.vim/runtime-theme.vim
         endif 
       '';
-      defaultEditor = true;
+      defaultEditor = false;
     };
   };
 }

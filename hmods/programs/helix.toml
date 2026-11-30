@@ -1,0 +1,20 @@
+theme = "ao"
+
+[editor]
+line-number = "relative"
+color-modes = true
+trim-final-newlines = true
+trim-trailing-whitespace = true
+continue-comments = false
+
+[editor.statusline]
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+[editor.indent-guides]
+render = true
+character = "╎"
+
+[editor.soft-wrap]
+enable = true
