@@ -1,4 +1,4 @@
-{lib, config, ...}: {
+{ lib, config, ... }: {
   options.modSyncthing.enable = lib.mkEnableOption "Enables the syncthing.nix module";
   config = lib.mkIf config.modSyncthing.enable {
     services.syncthing = {
@@ -13,10 +13,10 @@
         gui.user = "pcrate";
         devices = {
           "OPCE4" = {
-            id = "P3BPFP6-GEFHDCR-CXMWZGN-CKMJMEZ-TAG6F63-PN3J7LP-TP24F7T-ZLN34AZ"; 
-            name = "OP Nord CE4 CPH2619"; 
-          }; 
-        }; 
+            id = "P3BPFP6-GEFHDCR-CXMWZGN-CKMJMEZ-TAG6F6E-PN3J7LP-TP24F7T-ZLN34AZ";
+            name = "OP Nord CE4 CPH2619";
+          };
+        };
 
         folders = {
           "/home/zulu/keepass" = {
@@ -48,11 +48,12 @@
           };
         };
 
-        urAccepted = false; 
+        urAccepted = false;
       };
     };
-
-    # sops
-    sops.secrets."syncthing_gui_password" = {};
+    sops.secrets."syncthing_gui_password" = {
+      owner = config.services.syncthing.user;
+      mode = "0400";
+    };
   };
 }
