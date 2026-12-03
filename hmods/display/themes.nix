@@ -1,8 +1,13 @@
-{pkgs, lib, config, ...}:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 let
   themes = "${pkgs.kitty-themes}/share/kitty-themes/themes";
   lightTheme = "${themes}/AtomOneLight.conf";
-  darkTheme  = "${themes}/Carbonfox.conf";
+  darkTheme = "${themes}/Carbonfox.conf";
 in
 {
   fonts.fontconfig.enable = true;
@@ -28,7 +33,7 @@ in
         echo 'colorscheme default' > "$HOME/.vim/runtime-theme.vim"
         echo light > "$STATE"
       else
-        lookandfeeltool -a Nothing
+        lookandfeeltool -a Carl
         plasma-apply-wallpaperimage "/home/zulu/pictures/wallpapers/abstract-black.jpg" 2>/dev/null || true
         printf 'include %s\n' "$DARK" > "$KITTY_RT"
         emacsclient -e "(load-theme 'doom-one t)" 2>/dev/null || true
@@ -53,7 +58,7 @@ in
       LIGHT="${lightTheme}"
       DARK="${darkTheme}"
 
-      if kdialog --yesno "Use light theme (Otto-Light)?"$'\n'"No = dark (Nothing)"; then
+      if kdialog --yesno "Use light theme (Otto-Light)?"$'\n'"No = dark (Carl)"; then
         lookandfeeltool -a Otto-Light
         plasma-apply-wallpaperimage "/home/zulu/pictures/wallpapers/abstract-white.jpg" 2>/dev/null || true
         printf 'include %s\n' "$LIGHT" > "$KITTY_RT"
@@ -61,7 +66,7 @@ in
         echo 'colorscheme peachpuff' > "$HOME/.vim/runtime-theme.vim"
         echo light > "$STATE"
       else
-        lookandfeeltool -a Nothing
+        lookandfeeltool -a Carl
         plasma-apply-wallpaperimage "/home/zulu/pictures/wallpapers/abstract-black.jpg" 2>/dev/null || true
         printf 'include %s\n' "$DARK" > "$KITTY_RT"
         emacsclient -e "(load-theme 'doom-one t)" 2>/dev/null || true
