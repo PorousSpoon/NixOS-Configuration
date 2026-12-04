@@ -1,4 +1,11 @@
-{pkgs, lib, config, ...}: {
+{
+  pkgs,
+  lib,
+  config,
+  pkgs-unstable,
+  ...
+}:
+{
   options.modEmacs.enable = lib.mkEnableOption "Enables emacs.nix module";
   config = lib.mkIf config.modEmacs.enable {
     programs.emacs = {
@@ -7,7 +14,6 @@
       extraPackages = epkgs: [
         epkgs.which-key
         epkgs.doom-themes
-        epkgs.vterm
         epkgs.magit
         epkgs.corfu
         epkgs.yasnippet
@@ -19,6 +25,7 @@
         epkgs.indent-bars
         epkgs.outline-indent
         epkgs.rust-mode
+        pkgs-unstable.emacsPackages.ghostel
       ];
       extraConfig = ''
         (menu-bar-mode -1)
@@ -47,13 +54,13 @@
         (setq mouse-wheel-progressive-speed nil)
         (global-set-key (kbd "C-h f") 'describe-function)
         (global-set-key (kbd "C-h v") 'describe-variable)
-        (global-set-key (kbd "C-S-<return>") 'vterm)
+        (global-set-key (kbd "C-S-<return>") 'ghostel)
         (show-paren-mode 1)
         (global-auto-revert-mode 1)
         (use-package which-key
           :config
           (which-key-mode 1))
-        (use-package vterm)
+        (use-package ghostel)
         (setq tramp-default-method "sudo")
         (use-package magit
           :ensure t
