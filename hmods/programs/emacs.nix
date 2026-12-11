@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  pkgs-unstable,
   ...
 }:
 {
@@ -10,7 +9,7 @@
   config = lib.mkIf config.modEmacs.enable {
     programs.emacs = {
       enable = true;
-      package = pkgs.emacs30;
+      package = pkgs.emacs31;
       extraPackages = epkgs: [
         epkgs.which-key
         epkgs.doom-themes
@@ -25,7 +24,7 @@
         epkgs.indent-bars
         epkgs.outline-indent
         epkgs.rust-mode
-        pkgs-unstable.emacsPackages.ghostel
+        epkgs.ghostel
       ];
       extraConfig = ''
         (menu-bar-mode -1)
@@ -132,7 +131,7 @@
     services.emacs = {
       enable = true;
       client.enable = true;
-      package = pkgs.emacs30;
+      package = pkgs.emacs31;
       socketActivation.enable = true;
     };
   };

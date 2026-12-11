@@ -1,7 +1,9 @@
-{ config, lib, pkgs, ... }:
 {
-  imports = [ 
-    ./hardware-configuration.nix 
+  ...
+}:
+{
+  imports = [
+    ./hardware-configuration.nix
 
     ./cmods/bootloader-kernel.nix
     ./cmods/display.nix

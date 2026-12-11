@@ -1,6 +1,9 @@
 { ... }: {
   system.stateVersion = "26.05";
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
   services.libinput.enable = true;
   time.timeZone = "Asia/Kolkata";
@@ -9,9 +12,9 @@
     sudo.enable = true;
   };
 
-  services.openssh = {
-    passwordAuthentication = false;
-    permitRootLogin = "no";
+  services.openssh.settings = {
+    PasswordAuthentication = false;
+    PermitRootLogin = "no";
   };
 
   services.blueman.enable = true; # For bluetooth

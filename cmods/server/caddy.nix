@@ -1,9 +1,15 @@
-{lib, config, pkgs, ...}: {
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
   services.caddy = {
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = [ "github.com/caddy-dns/desec@v1.1.0" ];
-      hash = "sha256-HrLRezw+q5+dRdJS662686n7xsImSxNb3UqlSo61R8E=";
+      hash = "sha256-Ha0Rmc9946Er9rT1qc0FxlglIjjYutDOras0LzKUf2M=";
     };
 
     environmentFile = config.sops.templates."caddy-env".path;
@@ -46,17 +52,29 @@
   };
 
   # Necessary for Nextcloud
-  services.nginx.virtualHosts."cloud.home.microcloud.co.in".listen = [ { addr = "127.0.0.1"; port = 8080; } ];
+  services.nginx.virtualHosts."cloud.home.microcloud.co.in".listen = [
+    {
+      addr = "127.0.0.1";
+      port = 8080;
+    }
+  ];
 
-  networking.firewall.allowedTCPPorts = [ 80 443 53];
-  networking.firewall.allowedUDPPorts = [ 53 ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+    53
+  ];
+  networking.firewall.allowedUDPPorts = [
+    53
+    51820
+  ];
 
   # sops
   sops = {
-    secrets."desec_token" = {};
+    secrets."desec_token" = { };
     templates."caddy-env" = {
       content = ''
-        DESEC_TOKEN=${config.sops.placeholder."desec_token"}     
+        DESEC_TOKEN=${config.sops.placeholder."desec_token"}
       '';
       restartUnits = [ "caddy.service" ];
     };

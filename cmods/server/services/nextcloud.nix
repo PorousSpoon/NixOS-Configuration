@@ -1,12 +1,16 @@
-{lib, config, ...}: {
+{
+  pkgs,
+  ...
+}:
+{
   services.nextcloud = {
     enable = true;
+    package = pkgs.nextcloud35;
     hostName = "cloud.home.microcloud.co.in";
     datadir = "/mnt/server/nextcloud";
     https = true;
     maxUploadSize = "16G";
     config = {
-      adminpassFile = config.sops.secrets."nextcloud_admin_password".path;
       dbtype = "pgsql";
 
     };
@@ -24,5 +28,5 @@
   };
 
   # sops
-  sops.secrets."nextcloud_admin_password" = {};
+  sops.secrets."nextcloud_admin_password" = { };
 }
