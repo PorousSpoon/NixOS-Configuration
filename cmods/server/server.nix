@@ -1,4 +1,4 @@
-{lib, config, ...}: {
+{ ... }: {
   imports = [
     # Services
     ./services/vaultwarden.nix
@@ -8,6 +8,7 @@
 
     # Network
     ./network/adguard-home.nix
+    ./network/wireguard.nix
 
     # Server
     ./storage.nix
@@ -15,7 +16,7 @@
   ];
 
   networking.hosts = {
-    "192.168.0.152" = [ 
+    "192.168.1.3" = [
       "vaultwarden.home.microcloud.co.in"
       "immich.home.microcloud.co.in"
       "cloud.home.microcloud.co.in"

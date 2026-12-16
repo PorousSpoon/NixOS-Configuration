@@ -23,6 +23,7 @@
 
     # The below ports need to be open for KDE Connect
     firewall = rec {
+      trustedInterfaces = [ "wg0" ];
       allowedTCPPorts = [ 8384 ];
       allowedUDPPorts = allowedTCPPorts;
     };

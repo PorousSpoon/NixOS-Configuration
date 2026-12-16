@@ -1,5 +1,4 @@
 {
-  lib,
   config,
   pkgs,
   ...
@@ -15,8 +14,6 @@
     environmentFile = config.sops.templates."caddy-env".path;
 
     virtualHosts."vaultwarden.home.microcloud.co.in".extraConfig = ''
-      @notlan not client_ip 192.168.1.0/24
-      respond @notlan /admin 403
       reverse_proxy 127.0.0.1:8222
       tls {
         dns desec {

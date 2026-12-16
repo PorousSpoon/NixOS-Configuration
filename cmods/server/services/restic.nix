@@ -1,6 +1,8 @@
-{lib, config, pkgs, ...}: let
+{ config, pkgs, ... }:
+let
   dumpDir = "/mnt/server/dumps";
-in {
+in
+{
   services.restic.backups = {
     vaultwarden = {
       repository = "/backup/restic-vaultwarden";
@@ -87,5 +89,7 @@ in {
   };
 
   # sops
-  sops.secrets."restic_password" = {};
+  sops.secrets."restic_password" = { };
+
+  environment.systemPackages = [ pkgs.restic ];
 }
