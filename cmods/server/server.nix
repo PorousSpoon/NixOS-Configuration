@@ -13,6 +13,11 @@
     # Server
     ./storage.nix
     ./caddy.nix
+
+    # Monitoring tools
+    ./monitoring/beszel.nix
+    # ./monitoring/ntfy.nix
+    # ./monitoring/monit.nix
   ];
 
   networking.hosts = {
@@ -20,6 +25,8 @@
       "vaultwarden.home.microcloud.co.in"
       "immich.home.microcloud.co.in"
       "cloud.home.microcloud.co.in"
+      "agh.home.microcloud.co.in"
+      "beszel.home.microcloud.co.in"
     ];
   };
 }

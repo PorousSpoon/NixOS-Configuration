@@ -86,6 +86,35 @@ in
         Persistent = true;
       };
     };
+
+    beszel = {
+      repository = "/backup/restic-beszel";
+      passwordFile = config.sops.secrets."restic_password".path;
+      initialize = true;
+      paths = [
+        "/mnt/server/beszel"
+        dumpDir
+      ];
+      exclude = [
+        "/mnt/server/beszel/hub/pb_data/*.db-wal"
+        "/mnt/server/beszel/hub/pb_data/*.db-shm"
+      ];
+      backupPrepareCommand = ''
+        mkdir -p ${dumpDir}
+        for db in /mnt/server/beszel/hub/pb_data/*.db; do
+          ${pkgs.sqlite}/bin/sqlite3 "$db" ".backup '${dumpDir}/beszel-$(basename "$db")'"
+        done
+      '';
+      pruneOpts = [
+        "--keep-daily 7"
+        "--keep-weekly 4"
+      ];
+      timerConfig = {
+        OnCalendar = "daily";
+        RandomizedDelaySec = "1h";
+        Persistent = true;
+      };
+    };
   };
 
   # sops

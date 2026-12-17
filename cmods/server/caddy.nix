@@ -8,7 +8,7 @@
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = [ "github.com/caddy-dns/desec@v1.1.0" ];
-      hash = "sha256-Ha0Rmc9946Er9rT1qc0FxlglIjjYutDOras0LzKUf2M=";
+      hash = "sha256-Ha0Rmc9946Er9rT1qc0FxlglIjjYutDOras0LzKUf2M="; # Update hash when the package
     };
 
     environmentFile = config.sops.templates."caddy-env".path;
@@ -19,8 +19,8 @@
         dns desec {
           token {$DESEC_TOKEN}
         }
-        propagation_delay 1m
-        propagation_timeout 1m
+        propagation_delay 2m
+        propagation_timeout 15m
       }
     '';
     virtualHosts."immich.home.microcloud.co.in".extraConfig = ''
@@ -30,8 +30,8 @@
         dns desec {
           token {$DESEC_TOKEN}
         }
-        propagation_delay 1m
-        propagation_timeout 1m
+        propagation_delay 2m
+        propagation_timeout 15m
       }
     '';
     virtualHosts."cloud.home.microcloud.co.in".extraConfig = ''
@@ -41,11 +41,33 @@
         dns desec {
           token {$DESEC_TOKEN}
         }
-        propagation_delay 1m
-        propagation_timeout 1m
+        propagation_delay 2m
+        propagation_timeout 15m
       }
     '';
 
+    virtualHosts."beszel.home.microcloud.co.in".extraConfig = ''
+      reverse_proxy 127.0.0.1:8090
+      tls {
+        dns desec {
+          token {$DESEC_TOKEN}
+        }
+        propagation_delay 2m
+        propagation_timeout 15m
+      }
+    '';
+
+    virtualHosts."agh.home.microcloud.co.in".extraConfig = ''
+      reverse_proxy 127.0.0.1:3000
+      tls {
+        dns desec {
+          token {$DESEC_TOKEN}
+        }
+        propagation_delay 2m
+        propagation_timeout 15m
+      }
+    '';
+    globalConfig = "debug";
   };
 
   # Necessary for Nextcloud
