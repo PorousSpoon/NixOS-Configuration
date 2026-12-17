@@ -22,6 +22,7 @@
           "/home/zulu/keepass" = {
             enable = true;
             label = "KeePass";
+            id = "yh40e-lw9fv";
             path = "/home/zulu/keepass";
             devices = [ "OPCE4" ];
           };
