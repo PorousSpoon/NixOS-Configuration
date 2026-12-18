@@ -67,7 +67,16 @@
         propagation_timeout 15m
       }
     '';
-    globalConfig = "debug";
+    virtualHosts."ntfy.home.microcloud.co.in".extraConfig = ''
+      reverse_proxy 127.0.0.1:2586
+      tls {
+        dns desec {
+          token {$DESEC_TOKEN}
+        }
+        propagation_delay 2m
+        propagation_timeout 15m
+      }
+    '';
   };
 
   # Necessary for Nextcloud

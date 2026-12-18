@@ -16,8 +16,7 @@
 
     # Monitoring tools
     ./monitoring/beszel.nix
-    # ./monitoring/ntfy.nix
-    # ./monitoring/monit.nix
+    ./monitoring/ntfy.nix
   ];
 
   networking.hosts = {
