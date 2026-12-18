@@ -96,12 +96,12 @@ in
         dumpDir
       ];
       exclude = [
-        "/mnt/server/beszel/hub/pb_data/*.db-wal"
-        "/mnt/server/beszel/hub/pb_data/*.db-shm"
+        "/mnt/server/beszel/hub/beszel_data/*.db-wal"
+        "/mnt/server/beszel/hub/beszel_data/*.db-shm"
       ];
       backupPrepareCommand = ''
         mkdir -p ${dumpDir}
-        for db in /mnt/server/beszel/hub/pb_data/*.db; do
+        for db in /mnt/server/beszel/hub/beszel_data/*.db; do
           ${pkgs.sqlite}/bin/sqlite3 "$db" ".backup '${dumpDir}/beszel-$(basename "$db")'"
         done
       '';
