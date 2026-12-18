@@ -5,13 +5,15 @@
     peers = [
       # ser01
       {
-        publicKey = "KgCVTN/MIFSRlBMviI/ZXBk4uhdgrbp59cieYxYX7js=";
+        publicKey = "WCY6K/hrKfNH3AsmMMJfz7hNxUGYHurB7fDXcGANYVk=";
         endpoint = "ser01.home.microcloud.co.in:51820";
         allowedIPs = [ "10.100.0.0/24" ];
         persistentKeepalive = 25;
       }
     ];
   };
+
+  networking.firewall.interfaces."wg0".allowedTCPPorts = [ 8090 ];
 
   # sops
   sops.secrets."wg_nixos-gigabyte_key" = { };
