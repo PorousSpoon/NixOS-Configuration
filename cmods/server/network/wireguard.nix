@@ -16,5 +16,7 @@
   networking.firewall.interfaces."wg0".allowedTCPPorts = [ 8090 ];
 
   # sops
-  sops.secrets."wg_nixos-gigabyte_key" = { };
+  sops.secrets."wg_nixos-gigabyte_key" = {
+    restartUnits = [ "wireguard-wg0.service" ];
+  };
 }

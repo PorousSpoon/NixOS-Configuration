@@ -19,6 +19,7 @@
       ripgrep
       syncthing
       wireguard-tools
+      azure-cli
     ];
 
     # Excluded packages (bloatware that comes with KDE)
