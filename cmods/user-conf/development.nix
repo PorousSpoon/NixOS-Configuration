@@ -1,51 +1,42 @@
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
-{
-  options.modDevelopment.enable = lib.mkEnableOption "Enables the cmodules/development.nix module.";
-  config = lib.mkIf config.modDevelopment.enable {
-    environment.systemPackages = with pkgs; [
-      devenv
-      direnv
-      # Python
-      (python3.withPackages (
-        ps: with ps; [
-          pyqt5
-          requests
-        ]
-      ))
-      qt5.qtwayland
-      qt5.qtx11extras
-      pyright
+{ pkgs, ... }: {
+  environment.systemPackages = with pkgs; [
+    devenv
+    direnv
+    # Python
+    (python3.withPackages (
+      ps: with ps; [
+        pyqt5
+        requests
+      ]
+    ))
+    qt5.qtwayland
+    qt5.qtx11extras
+    pyright
 
-      # Rust
-      rustc
-      cargo
-      gcc
-      rust-analyzer
+    # Rust
+    rustc
+    cargo
+    gcc
+    rust-analyzer
 
-      # Nix
-      nixd
-      nixfmt
+    # Nix
+    nixd
+    nixfmt
 
-      # TOML
-      taplo
+    # TOML
+    taplo
 
-      # YAML
-      yaml-language-server
+    # YAML
+    yaml-language-server
 
-      # JSON
-      vscode-json-languageserver
+    # JSON
+    vscode-json-languageserver
 
-      # Bash
-      bash-language-server
-    ];
-    programs.direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
+    # Bash
+    bash-language-server
+  ];
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 }

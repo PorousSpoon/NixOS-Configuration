@@ -1,4 +1,4 @@
-{ pkgs, lib, config, ... }: {
+{ lib, config, ... }: {
   options.modBash.enable = lib.mkEnableOption "Enables bash.nix module.";
   config = lib.mkIf config.modBash.enable {
     programs.bash = {
