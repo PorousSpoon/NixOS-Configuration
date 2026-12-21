@@ -1,5 +1,5 @@
-{lib, config, ...}: {
-  options.modVirtualisation.enable = lib.mkEnableOption "Enables virtualisation through virt-manager"; 
+{ lib, config, ... }: {
+  options.modVirtualisation.enable = lib.mkEnableOption "Enables virtualisation through virt-manager";
   config = lib.mkIf config.modVirtualisation.enable {
     programs.virt-manager.enable = true;
     virtualisation = {
@@ -12,6 +12,5 @@
       };
       spiceUSBRedirection.enable = true;
     };
-    services.spice-vdagentd.enable = true;
   };
 }

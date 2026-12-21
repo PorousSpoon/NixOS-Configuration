@@ -56,5 +56,7 @@
       owner = config.services.syncthing.user;
       mode = "0400";
     };
+
+    systemd.services.syncthing-init.after = [ "graphical.target" ];
   };
 }
