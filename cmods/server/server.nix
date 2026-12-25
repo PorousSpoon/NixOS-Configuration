@@ -26,6 +26,7 @@
       "cloud.home.microcloud.co.in"
       "agh.home.microcloud.co.in"
       "beszel.home.microcloud.co.in"
+      "ntfy.home.microcloud.co.in"
     ];
     "20.40.49.65" = [
       "ser01.home.microcloud.co.in"
